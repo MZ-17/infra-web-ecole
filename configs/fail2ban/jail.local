@@ -1,0 +1,68 @@
+# /etc/fail2ban/jail.local — prisons actives
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 5
+# Bannissement progressif pour les récidivistes
+bantime.increment = true
+bantime.factor    = 2
+bantime.maxtime   = 1w
+ignoreip = 127.0.0.1/8 ::1
+banaction = ufw
+destemail = {{ALERT_EMAIL}}
+sender = fail2ban@localhost
+action = %(action_)s
+
+[sshd]
+enabled  = true
+port     = {{SSH_PORT}}
+backend  = systemd
+maxretry = 3
+bantime  = 2h
+
+[nginx-http-auth]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/*error.log
+
+[nginx-limit-req]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/*error.log
+maxretry = 10
+
+[nginx-botsearch]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/*access.log
+maxretry = 5
+
+[nginx-scan-444]
+enabled  = true
+port     = http,https
+filter   = nginx-scan-444
+logpath  = /var/log/nginx/access.log
+maxretry = 20
+findtime = 1m
+
+[wordpress-login]
+enabled  = true
+port     = http,https
+filter   = wordpress-login
+logpath  = /var/log/nginx/vitrine.access.log
+maxretry = 5
+
+[portail-login]
+enabled  = true
+port     = http,https
+filter   = portail-login
+backend  = systemd
+journalmatch = SYSLOG_IDENTIFIER=portail
+maxretry = 8
+
+[recidive]
+enabled  = true
+logpath  = /var/log/fail2ban.log
+bantime  = 1w
+findtime = 1d
+maxretry = 3

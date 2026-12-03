@@ -1,0 +1,57 @@
+Test : 5000 requêtes, 200 simultanées sur https://www.ecole.local/
+This is ApacheBench, Version 2.3 <$Revision$>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking www.ecole.local (be patient)
+Completed 500 requests
+Completed 1000 requests
+Completed 1500 requests
+Completed 2000 requests
+Completed 2500 requests
+Completed 3000 requests
+Completed 3500 requests
+Completed 4000 requests
+Completed 4500 requests
+Completed 5000 requests
+Finished 5000 requests
+
+
+Server Software:        nginx
+Server Hostname:        www.ecole.local
+Server Port:            443
+SSL/TLS Protocol:       TLSv1.3,TLS_AES_256_GCM_SHA384,2048,256
+TLS Server Name:        www.ecole.local
+
+Document Path:          /
+Document Length:        Variable
+
+Concurrency Level:      200
+Time taken for tests:   5.234 seconds
+Complete requests:      5000
+Failed requests:        0
+Keep-Alive requests:    0
+Total transferred:      357555000 bytes
+HTML transferred:       354985000 bytes
+Requests per second:    955.23 [#/sec] (mean)
+Time per request:       209.374 [ms] (mean)
+Time per request:       1.047 [ms] (mean, across all concurrent requests)
+Transfer rate:          66708.48 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        2   75  38.5     71     217
+Processing:     1  131  47.6    134     265
+Waiting:        0   47  41.7     34     176
+Total:          2  206  63.3    206     464
+
+Percentage of the requests served within a certain time (ms)
+  50%    206
+  66%    220
+  75%    229
+  80%    235
+  90%    274
+  95%    322
+  98%    373
+  99%    410
+ 100%    464 (longest request)

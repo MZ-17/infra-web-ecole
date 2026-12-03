@@ -1,0 +1,28 @@
+:root { --vert:#1f6f54; --vert-clair:#e7f3ee; --gris:#5b6470; --bord:#d9dee3; --rouge:#b3261e; }
+* { box-sizing: border-box; }
+body { margin:0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1d232a; background:#f6f8f9; }
+.barre { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between; padding:.8rem 1.5rem; background:var(--vert); color:#fff; }
+.barre a, .barre .lien { color:#fff; text-decoration:none; margin-left:1rem; font:inherit; }
+.barre a:hover, .barre .lien:hover { text-decoration:underline; }
+.logo { font-weight:700; margin-left:0 !important; }
+.inline { display:inline; }
+.lien { background:none; border:0; padding:0; cursor:pointer; }
+main { max-width:960px; margin:2rem auto; padding:0 1rem; }
+h1 { margin-top:0; }
+.carte { background:#fff; border:1px solid var(--bord); border-radius:10px; padding:1.2rem 1.4rem; margin-bottom:1.2rem; }
+.etroite { max-width:420px; }
+.grille { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.2rem; }
+.chiffre { font-size:2.2rem; font-weight:700; color:var(--vert); margin:.2rem 0; }
+label { display:block; margin-bottom:.9rem; font-weight:600; color:var(--gris); }
+input, select { display:block; width:100%; margin-top:.3rem; padding:.55rem .7rem; border:1px solid var(--bord); border-radius:6px; font:inherit; }
+button[type=submit]:not(.lien) { background:var(--vert); color:#fff; border:0; border-radius:6px; padding:.6rem 1.2rem; font:inherit; font-weight:600; cursor:pointer; }
+table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--bord); border-radius:10px; overflow:hidden; }
+th, td { padding:.6rem .8rem; border-bottom:1px solid var(--bord); text-align:left; }
+th { background:var(--vert-clair); }
+td.ok { color:var(--vert); font-weight:700; } td.ko { color:var(--rouge); font-weight:700; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:.3rem 1rem; margin:0; } dt { color:var(--gris); }
+.flash { padding:.7rem 1rem; border-radius:6px; }
+.flash-succes { background:var(--vert-clair); color:var(--vert); }
+.flash-erreur { background:#fbeaea; color:var(--rouge); }
+.flash-info { background:#eef2f7; }
+footer { text-align:center; color:var(--gris); font-size:.85rem; padding:2rem 0; }

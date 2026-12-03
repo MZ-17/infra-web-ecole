@@ -1,0 +1,12 @@
+// Politique de MAJ : sécurité appliquée automatiquement chaque nuit,
+// MAJ fonctionnelles appliquées manuellement le mardi (voir guide d'admin).
+Unattended-Upgrade::Allowed-Origins {
+        "${distro_id}:${distro_codename}-security";
+        "${distro_id}ESMApps:${distro_codename}-apps-security";
+        "${distro_id}ESM:${distro_codename}-infra-security";
+};
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:30";
+Unattended-Upgrade::Mail "root";
+Unattended-Upgrade::MailReport "on-change";
